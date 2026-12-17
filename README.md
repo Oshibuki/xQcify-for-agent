@@ -6,6 +6,8 @@ Inspired by xQc's multi-day Claude Code + Roblox Studio vibe-coding streams (*"S
 
 > Made with **Gemini 4 Neon**.
 
+[中文版 README](./README.zh-CN.md)
+
 ---
 
 ## What it actually does
@@ -84,12 +86,10 @@ Resolution order: **per-call flag > `config.json` > default `false`**. An execut
 
 Works with **Claude Code**, **Codex**, **Antigravity**, **Cursor**, **OpenCode**, and any tool that supports the `SKILL.md` Agent Skills standard.
 
-This repository's `main` branch hosts a separate Windows desktop app; the Agent Skill lives on the **`agent-skill`** branch. Install with:
+The Agent Skill files are at the repository root. Install with:
 
 ```bash
-# Clone just the skill branch
-git clone --branch agent-skill --single-branch \
-  https://github.com/Oshibuki/xQcify-for-agent.git xqcify
+git clone https://github.com/Oshibuki/xQcify-for-agent.git xqcify
 ```
 
 Then copy or symlink the resulting `xqcify/` directory into your agent's skills directory:
@@ -107,6 +107,7 @@ Then copy or symlink the resulting `xqcify/` directory into your agent's skills 
 | `config.json` | `executeAfterRewrite` switch |
 | `references/xqc-voice-bank.md` | Verbatim clip transcripts and phrasing patterns |
 | `README.md` | This document |
+| `README.zh-CN.md` | Chinese version of this document |
 | `LICENSE` | MIT |
 
 ## Usage
