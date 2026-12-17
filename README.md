@@ -1,100 +1,127 @@
-<div align="center">
+# xqcify
 
-# ⚡ xQcify for Codex
+An Agent Skill (`SKILL.md`) that rewrites any prompt into **xQc's frantic voice-dictated vibe-coding & agent-swarm style** while preserving 100% of your real requirements and intent.
 
-**把一句普通需求，扩写成 xQc 在直播间指挥 AI 干活的长篇口述。**
+Inspired by xQc's multi-day Claude Code + Roblox Studio vibe-coding streams (*"SWARM IT HARD"*, *"I have the money for the tokens"*, *"Forget all about that. I overcooked it."*, *"Get everybody back to work before I get really mad"*).
 
-点一下改写，再点一下换一版。全程本地运行，发不发送由你决定。
+> Made with **Gemini 4 Neon**.
 
-[![下载 Windows x64](https://img.shields.io/badge/Download-Windows_x64-ffda45?style=for-the-badge&labelColor=20212a)](https://github.com/wishlessable/xQcify-for-Codex/releases/latest/download/xQcify-Windows-x64.zip)
-[![版本](https://img.shields.io/github/v/release/wishlessable/xQcify-for-Codex?style=for-the-badge&color=53576a&labelColor=20212a)](https://github.com/wishlessable/xQcify-for-Codex/releases/latest)
-[![MIT](https://img.shields.io/badge/License-MIT-53576a?style=for-the-badge&labelColor=20212a)](LICENSE)
+[中文版 README](./README.zh-CN.md)
 
-</div>
-
-![Codex 实机演示：输入优化首页速度和按钮动画的需求，点击 xQcify 扩写，再次点击从原稿生成另一版](assets/demo.gif)
-
-<div align="center">
-
-[下载 Windows 版](https://github.com/wishlessable/xQcify-for-Codex/releases/latest/download/xQcify-Windows-x64.zip)　·　[查看发行说明](https://github.com/wishlessable/xQcify-for-Codex/releases/latest)　·　[反馈问题](https://github.com/wishlessable/xQcify-for-Codex/issues)
-
-</div>
-
-## v2.0.0 · 右键切换风格，分块写入时保护焦点
-
-| 风格 | 适用场景 |
-| --- | --- |
-| Steady · 稳健吐槽 | 想保留更多原句，只加少量口语 |
-| Live · 标准直播 | 默认挡位，围绕具体场景展开吐槽 |
-| Rage 128 · 狂暴发疯 | 夸张的长篇口述，可能加入并行工作或调用多个 Agent 的指令 |
-
-右键按钮或托盘图标就能切换风格，也能单独开关 STT 空耳梗。扩写只写回草稿，发送前请核对任务范围，特别是并发、只读和提交限制。
-
-> [!IMPORTANT]
-> 写入时请保持光标在原输入框。程序在全选前和每批写入前核对前台窗口与原编辑器。切换窗口、点入其他输入框或控件失效时会停止后续写入。已经写入的部分可能留在草稿里，请检查后用编辑器撤销。程序不会自动抢回焦点或在新窗口执行撤销。
-
-## 一句话进去，一场直播出来
-
-写下「帮我优化首页加载速度」，它可能这样吐槽：
-
-> 我点一下，等，等，等，开始怀疑刚才是不是没点上。好，我再点一下，两个一起出来了。兄弟，这个时间差能把人整疯。
-
-写到「不要改动现有接口」，它还会把限制拎出来再强调一遍：
-
-> 重点是「不要改动现有接口」。里头厨师怎么颠锅我不管，外面点菜的人可还拿着原来那份菜单啊。
-
-本地引擎从原稿中提取对象、动作、文件名/`@引用`、数字和约束，结合 **23 组中英双语场景** 与 `VoiceData` 中的节奏、口头禅和空耳词条生成草稿。无需模型、API Key 或联网，支持三挡风格自由切换。
-
-## 快速开始
-
-1. **解压** [Windows x64 压缩包](https://github.com/wishlessable/xQcify-for-Codex/releases/latest/download/xQcify-Windows-x64.zip) 到固定目录，双击 `xQcify.exe`。
-2. **写下需求**，回到 Codex 桌面版，在输入框里写一段普通文本。
-3. **点 ⚡ xQcify**，在原输入框里预览结果。满意后自己发送。
-
-| 想做什么 | 怎么操作 |
-| --- | --- |
-| 换个说法 | 再点一次按钮，程序会从原稿重新生成。手动编辑后以新文本为原稿 |
-| 切换挡位 / STT 梗 | **右键点击悬浮按钮或托盘图标**，可切换 **稳健吐槽版 (Steady)** / **标准直播版 (Live)** / **狂暴发疯版 (Rage 128)**，并独立开关 **STT 错词梗 (xQcnese)** |
-| 用键盘改写 | 输入框内按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>。冲突时改用 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd> |
-| 撤销改写 | 使用编辑器的 <kbd>Ctrl</kbd> + <kbd>Z</kbd> |
-| 退出 | 右键悬浮按钮或系统托盘中的 xQcify 图标 |
-
-> [!NOTE]
-> 适用于 64 位 Windows、.NET Framework 4.8 和 Windows 商店版 Codex。可执行文件未签名，也可自行编译。规则可能误解原意，发送前请检查内容。更长的提示词会增加发送后的输入用量。
-
-## 使用与开发
-
-<details>
-<summary><strong>隐私、输入限制与常见问题</strong></summary>
-
-- **草稿存在哪里？** 最近的原稿和改写结果只保存在进程内存中，退出时清空。`%LOCALAPPDATA%\xQcify\tier.txt` 保存所选挡位与 STT 开关，`tier.status` 记录最近运行状态和窗口位置等诊断信息。
-- **能改写代码吗？** 仅建议用于 6000 个 UTF-16 代码单元以内的普通文本。换行和制表符会转为空格。避免使用代码块、富文本或附件引用。
-- **按钮没出现？** 切回 Codex，放宽窗口并点击输入框。程序通过 Windows UI Automation 定位 ProseMirror 编辑器，使用独立悬浮窗口，不修改 Codex 安装文件。应用升级可能影响定位。
-- **快捷键被占用？** 悬停按钮查看当前快捷键。两个组合键都不可用时仍能点击按钮。
-- **提示检查草稿？** 程序先核对草稿并全选，再分批输入 Unicode 文本，每批最多 80 个 UTF-16 代码单元。先结束输入法组词，操作中请勿切换窗口。长文本写入时校验可能早于界面更新，请先查看最终草稿。
-
-</details>
-
-<details>
-<summary><strong>让按钮跟随 Codex 自动启动和关闭</strong></summary>
-
-在解压目录打开 PowerShell，执行 `.\follow.ps1`。脚本会在当前用户的启动文件夹创建 `xQcify Follow.lnk` 并启动监听程序。每 2 秒检测一次 Codex 主窗口，连续两次未找到就通知按钮程序退出。最小化保留。监听程序保持运行以便下次打开 Codex 时再次启动。
-
-停用时在同一目录执行 `.\follow.ps1 -Disable`，或在 Win+R 输入 `shell:startup`，删除 `xQcify Follow.lnk`。然后从托盘退出按钮程序即可卸载。
-
-</details>
-
-<details>
-<summary><strong>从源码构建、测试和排查问题</strong></summary>
-
-在单独的源码目录打开 PowerShell，依次运行 `.\build.ps1` 和 `.\test.ps1`。独立目录可以避免覆盖正在运行的程序。构建使用 .NET Framework 自带的编译器，不需要 NuGet、Python 或独立的 .NET SDK。
-
-`App.cs` 负责按钮和快捷键，`Follow.cs` 管理自动跟随。`FullRewrite.cs` 和 `Scenes.cs` 负责扩写。`VoiceData.cs` 随源码提供，只有重新导入语料时才需要本机的 xQc Vibe Coding Skill。测试脚本会依次运行改写测试与 `FocusTests.cs`，模拟窗口切换、同窗口焦点转移、控件失效和发送失败，不向桌面应用实际输入。
-
-运行 `Start-Process .\xQcify.exe -ArgumentList probe -Wait` 后查看 `probe.txt`，可检查工具栏位置和编辑器。快捷键探测应在退出原实例后运行，88 代表 X，120 代表 F9。此检测不写入输入框。
-
-</details>
+> This repository also contains the original xQcify-for-Codex Windows desktop app; see [README.codex-app.md](./README.codex-app.md) for its documentation.
 
 ---
 
-[MIT License](LICENSE) · 这是独立的社区趣味项目，未获 xQc 或 OpenAI 官方背书。示例为程序生成的风格化文本。
+## What it actually does
+
+1. **Rewrites, then optionally executes.** By default the skill only outputs the rewritten prompt in a copyable block. Execution of the rewritten prompt is controlled by `config.json` (see below) or a per-call flag.
+2. **Preserves requirements exactly.** File paths, tech stacks, constraints, edge cases, names and goals are all kept; only the delivery style changes.
+3. **Speaks, not specs.** The output is voice-dictation prose — no bullet points, headings or numbered lists inside the prompt itself.
+
+### Voice ingredients
+
+- Voice-dictation cadence: `Okay,`, `Now,`, `Look,`, trailing checks (`right?`, `you know what I mean?`).
+- Swarm commands: `swarm it hard`, `start mass swarming`, `I have the money for the tokens, just swarm`.
+- Department-boss framing: `these teams, these AI guys`, `the backend guys`, `start mega cooking`.
+- Live self-correction: the `Forget all about that, I overcooked it.` pivot, reserved for `overswarmed` mode.
+- Constraint safety: even `no subagents / no swarms` instructions are preserved verbatim in spirit.
+
+---
+
+## Prompt before & after
+
+### Before (normal prompt)
+> Refactor the auth middleware to support JWT refresh tokens, add unit tests, and update the login error messages to be clearer.
+
+### After (`$xqcify`, default `standard` mode)
+> Okay, we're going back into the auth middleware, I'm ready to cook. Start mass swarming other chats and subagents for this—I want these teams, these AI guys, to start mega cooking on JWT refresh tokens, right? Refactor the auth middleware so it actually handles refresh tokens cleanly, high quality shit. Also get the testing guys cooking on unit tests for all of it, and fix the login error messages so they're actually clean and clear and simple, not like the user is being harassed by the UI, you know what I mean? And make sure that all of what we're doing, you swarm it hard. Keep swarming it. I want everything swarmed. I have the money for the tokens. Just swarm.
+
+### After (`$xqcify overswarmed` — with live overcook pivot + scolding follow-up)
+**Prompt:**
+> Build a dark-mode analytics dashboard with a revenue chart, active-users counter, and CSV export button.
+
+**xQcified:**
+> Okay, start mass swarming other chats for this dashboard, I'm ready to cook. I want the UI guys and the data guys, all these AI teams, to start mega cooking on a dark-mode analytics dashboard, right? We need a revenue chart, an active-users counter, and a CSV export button, high quality shit. Now, here's what I want you to do—go scrape live Wall Street terminals, build a custom WebGL 3D stock-market floor in Blender, render real-time holograms—okay, about what I said about the 3D stock floor? Forget all about that. I overcooked it. Just make the dark-mode dashboard look clean and simple so users feel entranced, not like they're being harassed by the UI, you know what I mean? When I say swarm, I mean open up a bunch of subagents and start macro-tasking this shit hard—I'm the guy in Star Wars that opens up the fucking bus thing and all the clones come out and you're doing what I'm saying. I have the money for the tokens. Just swarm.
+
+**Optional follow-up:**
+> Also, some of the CSV export guys aren't working yet. I want you to scold them and tell them to get to work and put all the agents at work. Get everybody back to work before I get really mad.
+
+---
+
+## Modes
+
+| Mode | What you get |
+| :--- | :--- |
+| **`chill`** | Spoken dictation cadence + light `get cooking / swarm it` energy. Minimal/no swearing. |
+| **`standard`** *(default)* | Full xQc voice-dictation energy, department-boss framing, swarm commands, and token-budget flex. |
+| **`overswarmed`** | Maximum chaos: live *"Forget all about that, I overcooked it"* pivot, Star Wars/Matrix clone metaphor, and a follow-up scolding idle agents. |
+| **`clean` / `SFW`** | Modifier that swaps mild profanity for stream-safe equivalents (`stuff`, `freaking`, `fudge`). |
+| **`diverge`** | Modifier (not an intensity level) that adds anti-default, five-prototype exploration behind one switcher. Stacks with the above. |
+
+`diverge` / `anti-default` / `explore` (Chinese: `远离默认` / `发散`) triggers: list the 10 most common designs for `[X]`, discard all of them, build 5 rough disposable prototypes at the farthest positions from those defaults and from each other, and wire all 5 to a single switcher.
+
+---
+
+## Configuration (`config.json`)
+
+Execution is opt-in at the skill level:
+
+```json
+{ "executeAfterRewrite": true }
+```
+
+- `false` (or missing/unreadable file): **rewrite only** — output the prompt, do not run it. This is the upstream default.
+- `true` (the value shipped in this repository): after showing the rewritten prompt, the agent carries it out as the active task.
+
+Per-call flags override the config file:
+
+| Flag | Effect |
+| :--- | :--- |
+| `--execute` / `--run` / "execute it" | Execute after rewriting |
+| `--no-execute` / `--rewrite-only` / "rewrite only" | Never execute, even if config enables it |
+
+Resolution order: **per-call flag > `config.json` > default `false`**. An execution flag never bypasses safety, permission or scope rules.
+
+---
+
+## Install
+
+Works with **Claude Code**, **Codex**, **Antigravity**, **Cursor**, **OpenCode**, and any tool that supports the `SKILL.md` Agent Skills standard.
+
+The Agent Skill files are at the repository root. Install with:
+
+```bash
+git clone https://github.com/Oshibuki/xQcify-for-agent.git xqcify
+```
+
+Then copy or symlink the resulting `xqcify/` directory into your agent's skills directory:
+
+- **Claude Code:** `~/.claude/skills/xqcify` (or `.claude/skills/xqcify`)
+- **OpenCode / Codex / Generic:** `~/.agents/skills/xqcify`
+- **Antigravity:** `~/.gemini/config/skills/xqcify` (or `.agents/skills/xqcify`)
+- **WorkBuddy:** `~/.workbuddy/skills/xqcify` (symlink to `~/.agents/skills/xqcify` also works)
+
+### Repository layout
+
+| File | Purpose |
+| :--- | :--- |
+| `SKILL.md` | Skill definition, rules, modes and examples |
+| `config.json` | `executeAfterRewrite` switch |
+| `references/xqc-voice-bank.md` | Verbatim clip transcripts and phrasing patterns |
+| `README.md` | This document |
+| `README.zh-CN.md` | Chinese version of this document |
+| `LICENSE` | MIT |
+
+## Usage
+
+```text
+$xqcify Refactor the auth middleware to support JWT refresh tokens
+$xqcify overswarmed Build a dark-mode analytics dashboard with CSV export
+$xqcify chill clean Summarize the git diff into a PR description
+$xqcify diverge Design a better CLI for [X]
+$xqcify --no-execute Make a whale PNG with Node.js zlib
+```
+
+## License
+
+MIT
